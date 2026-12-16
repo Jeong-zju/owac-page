@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8fafc">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="OWAC: a custom raw-signal camera and a unified encoder that turns raw sensor data directly into robot actions.">
+  <title>OWAC — Robots that read raw sensor signals</title>
+  <link rel="icon" href="./images/aperture.svg" type="image/svg+xml">
+  <link rel="preload" href="./media/fruit_switching.webp" as="image">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.56c0-1.58 1.6-2.38 2.93-1.58l11.5 7.43c1.18.73 1.18 2.45 0 3.18L8.93 21.02C7.6 21.82 6 21.02 6 19.44Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="5" y="3.5" width="5" height="17" rx="1.2"/><rect x="14" y="3.5" width="5" height="17" rx="1.2"/></g></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="collapse" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.15"/><path d="M12 1.8V4.2m0 15.6v2.4M1.8 12h2.4m15.6 0h2.4M4.8 4.8l1.7 1.7m11 11 1.7 1.7m0-14.4-1.7 1.7m-11 11-1.7 1.7"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.4 14.3A8.9 8.9 0 0 1 9.7 3.6a8.9 8.9 0 1 0 10.7 10.7Z"/></symbol>
+    <symbol id="flash" viewBox="0 0 24 24"><path d="M13.8 2 4.5 13.5h6.5L10 22l9.5-11.5h-6.6L13.8 2Z"/></symbol>
+    <symbol id="switch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path fill="currentColor" stroke="none" d="M12 3.5a8.5 8.5 0 0 0 0 17Z"/></symbol>
+    <symbol id="moving" viewBox="0 0 24 24"><circle cx="15" cy="12" r="5.6"/><path d="M7.5 5.5H4m2 6.5H1.5M7.5 18.5H4"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4" ry="9.2"/><path d="M2.8 12h18.4"/></symbol>
+    <symbol id="watch" viewBox="0 0 24 24"><path d="M2 12c5-8.5 15-8.5 20 0-5 8.5-15 8.5-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="grip" viewBox="0 0 24 24"><path d="M9.5 6.2v.1m5-.1v.1m-5 5.7v.1m5-.1v.1m-5 5.7v.1m5-.1v.1" stroke-width="2.6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  </svg>
+
+  <a href="#demos" class="skip" data-zh="跳到真机演示">Skip to robot demos</a>
+
+  <header id="masthead">
+    <div class="bar">
+      <a class="brand" href="#overview" aria-label="OWAC">
+        <img src="./images/aperture.svg" width="32" height="32" alt="">
+        <span>OWAC</span>
+      </a>
+      <nav id="navigation" aria-label="Navigation">
+        <a href="#overview" data-zh="首页" aria-current="location">Home</a>
+        <a href="#how" data-zh="怎么做到的">How it works</a>
+        <a href="#camera" data-zh="自研相机">Our camera</a>
+        <a href="#vision" data-zh="机器人眼中">Robot's view</a>
+        <a href="#demos" data-zh="真机视频">Robot videos</a>
+        <a href="#next" data-zh="下一步">What's next</a>
+      </nav>
+      <div class="utilities">
+        <div class="languages" role="group" aria-label="Language">
+          <svg class="icon" aria-hidden="true"><use href="#world"/></svg>
+          <button id="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+          <button id="zh" lang="zh-CN" aria-pressed="false" aria-label="中文">中文</button>
+        </div>
+        <button id="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO: real robot video + light switcher -->
+    <section id="overview" aria-labelledby="title">
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <p class="kicker" data-zh="OWAC · 真机实拍">OWAC · Real robot footage</p>
+          <h1 id="title" data-zh="让机器人直接读懂相机传感器的原始信号">Robots that read raw camera signals directly</h1>
+          <p class="hero-lead" data-zh="我们自己设计了一款不做“美颜修图”的原始信号相机，再用一个统一编码器，把传感器读出的原始数据直接变成机器人的动作。">We built our own camera that skips the photo-editing step, and a single encoder that turns its raw sensor readings straight into robot actions.</p>
+          <p class="hero-sub" data-zh="灯忽明忽暗、突然变黑、强光乱闪，机器人照样把活干完。点右侧按钮换个光照试试 →">Lights flicker, go dark or flash — the robot still finishes the job. Switch the lighting on the right →</p>
+          <div class="actions">
+            <button class="button primary" data-reel><svg class="icon"><use href="#play"/></svg><span data-zh="看 30 秒短片">Watch 30-second film</span></button>
+            <a class="button secondary" href="#camera"><span data-zh="看看我们的相机">See our camera</span><svg class="icon"><use href="#arrow"/></svg></a>
+          </div>
+          <ul class="facts">
+            <li><strong>2</strong><span data-zh="颗自研原始信号相机（顶视 + 腕部）">custom raw cameras (overhead + wrist)</span></li>
+            <li><strong>3</strong><span data-zh="项真机任务：放水果 · 叠碗 · 倒玉米粒">real tasks: fruit, bowls, pouring</span></li>
+            <li><strong>5</strong><span data-zh="种实拍光照：常光 · 暗光 · 切换 · 移动 · 强闪">lighting conditions filmed</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-stage">
+          <div class="player-frame">
+            <div class="player" id="hero-player">
+              <video muted playsinline loop preload="none" poster="./media/fruit_switching.webp" aria-label="Robot video"></video>
+              <div class="on-film"><span class="caption"></span><span class="badge-real" data-zh="真机 · 原速 · 自主执行">Real robot · real time · autonomous</span></div>
+              <div class="warning" id="hero-warning" hidden>
+                <svg class="icon"><use href="#flash"/></svg>
+                <span data-zh="这段视频有强烈闪光。">This clip contains intense flashing light.</span>
+                <button class="button primary" id="hero-confirm"><svg class="icon"><use href="#play"/></svg><span data-zh="我知道了，播放">Play anyway</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="light-switcher">
+            <span class="switch-label" data-zh="换个光照：">Change the light:</span>
+            <div class="options" id="hero-lights" role="group" aria-label="Lighting">
+              <button aria-pressed="true" data-clip="fruit_switching"><svg class="icon"><use href="#switch"/></svg><span data-zh="开关灯">Lights on/off</span></button>
+              <button aria-pressed="false" data-clip="fruit_moving_light"><svg class="icon"><use href="#moving"/></svg><span data-zh="移动光源">Moving lamp</span></button>
+              <button aria-pressed="false" data-clip="bowl_dark"><svg class="icon"><use href="#moon"/></svg><span data-zh="很暗">Very dim</span></button>
+              <button aria-pressed="false" data-clip="pouring_flashing"><svg class="icon"><use href="#flash"/></svg><span data-zh="强闪光">Strobe</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HOW: camera design, visual features and robot action -->
+    <section id="how" class="zone band" aria-labelledby="how-heading">
+      <div class="wrap">
+        <p class="kicker" data-zh="一张图看懂">In three pictures</p>
+        <h2 id="how-heading" data-zh="从相机到机器人动作，只有三步">From camera to robot action in three steps</h2>
+
+        <ol class="steps">
+          <li class="step">
+            <figure class="overhead-render">
+              <img src="./images/cam-overhead.webp" width="688" height="590" loading="lazy" alt="Overhead camera on its mount with the field of view shaded blue" data-alt-zh="顶视相机与安装支架，蓝色区域表示相机视野">
+              <figcaption data-zh="设计图 · 顶视相机">Overhead camera render</figcaption>
+            </figure>
+            <span class="step-num">1</span>
+            <h3 data-zh="自研相机拍下“原始信号”">Our camera records raw signals</h3>
+            <p data-zh="普通相机会先自动调亮度、调颜色、压缩成照片，暗处细节就丢了。我们的相机不做这些处理，直接输出传感器读到的每个像素的原始光强（10 位）。">Normal cameras auto-adjust brightness and colour, then compress a photo — dark details get lost. Ours skips all that and outputs the raw 10-bit light reading of every pixel.</p>
+          </li>
+          <li class="step">
+            <figure><img src="./media/vision-pouring.webp" width="1280" height="480" loading="lazy" alt="Camera preview next to OWAC features"><figcaption data-zh="真实画面：左为相机预览，右为编码器“看到”的特征">Real frame: camera preview (left), encoder features (right)</figcaption></figure>
+            <span class="step-num">2</span>
+            <h3 data-zh="统一编码器读懂原始信号">One encoder reads the raw signals</h3>
+            <p data-zh="OWAC 编码器直接吃原始数据，把画面分成 40×30 个小格，算出每一格“是什么、在哪里”。右图里同一种颜色的格子就是同一个物体——杯子、盘子、机械臂各自成块。">The OWAC encoder takes raw data directly and describes each of 40×30 patches. In the right image, patches of the same colour belong to the same object — cup, plate and arm each form their own block.</p>
+          </li>
+          <li class="step">
+            <figure><img src="./media/pouring_normal.webp" width="960" height="540" loading="lazy" alt="Robot pouring corn into a plate"><figcaption data-zh="真机：机械臂把杯中玉米粒倒进盘子">Robot: pouring corn from a cup into a plate</figcaption></figure>
+            <span class="step-num">3</span>
+            <h3 data-zh="机器人直接输出动作">The robot acts on it</h3>
+            <p data-zh="编码器的结果直接送给动作模型，每一刻算出机械臂下一步怎么动，不需要先“冲印”成一张给人看的照片。">The encoder output goes straight to the action model, which decides the arm's next move — no human-viewable photo needed in between.</p>
+          </li>
+        </ol>
+
+        <div class="why-card">
+          <figure>
+            <img src="./images/dim-raw.webp" width="768" height="576" loading="lazy" alt="Dim scene: 8-bit image almost black, raw signal still shows the cup">
+            <div class="why-labels"><span data-zh="普通相机照片（8 位）">Normal camera photo (8-bit)</span><span data-zh="同一时刻的原始信号（10 位）">Raw signal, same moment (10-bit)</span></div>
+          </figure>
+          <div>
+            <p class="kicker" data-zh="为什么要用原始信号？">Why raw signals?</p>
+            <h3 data-zh="很暗的时候，普通照片里什么都看不见">In very dim light, a normal photo shows almost nothing</h3>
+            <p data-zh="这是我们相机在暗光下拍到的同一帧。左边按普通相机流程处理成 8 位照片，几乎全黑；右边是原始 10 位信号，杯子的轮廓仍然在。机器人能利用的信息，原本就藏在原始信号里。">Both halves are the same frame from our camera in dim light. Processed the usual way into an 8-bit photo (left), it is nearly black. The raw 10-bit signal (right) still shows the cup. The information the robot needs is already in the raw data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CAMERA: design renders -->
+    <section id="camera" class="zone" aria-labelledby="camera-heading">
+      <div class="wrap">
+        <p class="kicker" data-zh="自研硬件">Our hardware</p>
+        <h2 id="camera-heading" data-zh="我们为机器人专门设计了一颗相机">We designed a camera specifically for robots</h2>
+        <p class="section-lead" data-zh="同一款相机装了两处：一颗在桌子上方看全局，一颗装在机械臂手腕上看近处。镜头、滤光片、传感器、读出电路和安装件都按机器人使用重新选型和设计。">The same camera is mounted in two places: one above the table for the whole scene, one on the robot's wrist for close-up work. Lens, filter, sensor, readout board and mounts were all chosen and designed for robot use.</p>
+
+        <div class="camera-photos">
+          <figure class="photo-card">
+            <img class="contain" src="./images/cam-wrist.webp" width="809" height="466" loading="lazy" alt="Wrist camera mounted above the gripper with its field of view shaded teal" data-alt-zh="安装在夹爪上方的腕部相机，青色区域表示相机视野">
+            <figcaption><strong data-zh="设计图 · 腕部相机">Design render · Wrist camera</strong><span data-zh="相机随夹爪移动，青色区域表示抓取时的视野">The camera moves with the gripper. The teal area shows its view during a grasp.</span></figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img class="contain" src="./images/setup-cad.webp" width="1329" height="951" loading="lazy" alt="Design render of the robot setup with overhead and wrist cameras">
+            <figcaption><strong data-zh="设计图 · 实验台布置">Design render · Workstation</strong><span data-zh="顶视相机挂在支架上覆盖整张桌面，腕部相机装在 7 自由度机械臂末端">Overhead camera on a boom covers the table; wrist camera sits on the 7-DoF arm</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="camera-detail">
+          <figure class="stack-card">
+            <img src="./images/stack-cad.webp" width="1072" height="790" loading="lazy" alt="Exploded design render: lens, IR-cut filter, sensor and readout board">
+            <ol class="stack-labels">
+              <li><b>1</b><span data-zh="广角镜头">Wide-angle lens</span></li>
+              <li><b>2</b><span data-zh="红外截止滤光片">IR-cut filter</span></li>
+              <li><b>3</b><span data-zh="全局快门传感器">Global-shutter sensor</span></li>
+              <li><b>4</b><span data-zh="10 位读出电路板">10-bit readout board</span></li>
+            </ol>
+            <figcaption data-zh="设计图 · 相机内部结构（从镜头到电路板）">Design render · Inside the camera (lens to circuit board)</figcaption>
+          </figure>
+          <div class="spec-list">
+            <h3 data-zh="和普通相机有什么不同？">How is it different from a normal camera?</h3>
+            <dl>
+              <div><dt data-zh="不修图">No photo editing</dt><dd data-zh="关闭自动曝光、自动增益、HDR，没有白平衡和伽马处理">Auto-exposure, auto-gain, HDR, white balance and gamma are all off</dd></div>
+              <div><dt data-zh="原始数据">Raw data</dt><dd data-zh="每个像素输出 10 位原始光强，无损传输">Each pixel outputs a lossless 10-bit raw light reading</dd></div>
+              <div><dt data-zh="全局快门">Global shutter</dt><dd data-zh="所有像素同时曝光，机械臂快速运动时画面不歪斜">All pixels expose at once, so fast arm motion doesn't skew the image</dd></div>
+              <div><dt data-zh="广角视野">Wide view</dt><dd data-zh="2.02 mm 镜头，约 95° × 79° 视野">2.02 mm lens, about 95° × 79° field of view</dd></div>
+              <div><dt data-zh="同步">Synchronised</dt><dd data-zh="两颗相机按同一时钟触发，每帧带时间戳">Both cameras trigger on one clock; every frame is time-stamped</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VISION: clean split viewer -->
+    <section id="vision" class="zone band" aria-labelledby="vision-heading">
+      <div class="wrap vision-layout">
+        <div class="vision-copy">
+          <p class="kicker" data-zh="机器人眼中">The robot's view</p>
+          <h2 id="vision-heading" data-zh="拖动中间的竖线，看机器人“看到”了什么">Drag the line to see what the robot sees</h2>
+          <p data-zh="左边是相机画面（为了让人看清做了提亮），右边是 OWAC 编码器对同一帧的理解。注意切到“强闪光”时：左边画面忽明忽暗，右边的物体色块却基本不变——这就是机器人在乱光下还能干活的原因。">Left: the camera image (brightened for people). Right: how the OWAC encoder understands the same frame. Switch to Strobe — the left image flickers, but the object blocks on the right barely change. That's why the robot keeps working under messy light.</p>
+          <div class="vision-selectors">
+            <div>
+              <h3 data-zh="场景">Scene</h3>
+              <div class="options" id="scenes" role="group" aria-label="Scene">
+                <button aria-pressed="true" data-scene="fruit" data-zh="放水果">Fruit</button>
+                <button aria-pressed="false" data-scene="bowl" data-zh="叠碗">Bowls</button>
+                <button aria-pressed="false" data-scene="pouring" data-zh="倒玉米粒">Pouring</button>
+              </div>
+            </div>
+            <div>
+              <h3 data-zh="光照">Lighting</h3>
+              <div class="options" id="vision-lights" role="group" aria-label="Lighting">
+                <button aria-pressed="true" data-vlight="normal"><svg class="icon"><use href="#sun"/></svg><span data-zh="常光">Normal</span></button>
+                <button aria-pressed="false" data-vlight="flash"><svg class="icon"><use href="#flash"/></svg><span data-zh="强闪光">Strobe</span></button>
+              </div>
+            </div>
+          </div>
+          <p class="fine" data-zh="录像来自人工遥控示范，由顶视自研相机拍摄。颜色只表示特征相似，不代表类别。">Recorded during human-guided demonstrations with our overhead camera. Colours show feature similarity, not object labels.</p>
+        </div>
+
+        <div class="player-frame">
+          <div class="player" id="comparison">
+            <div class="split">
+              <video muted playsinline loop preload="none" poster="./media/vision-fruit.webp" aria-label="Camera and OWAC features"></video>
+              <div class="paired-cover"></div>
+              <canvas width="640" height="480"></canvas>
+              <div class="surface-labels">
+                <span data-zh="相机画面">Camera image</span>
+                <span data-zh="编码器理解">Encoder's view</span>
+              </div>
+              <div class="divider"><svg class="icon"><use href="#grip"/></svg></div>
+              <input id="reveal" type="range" min="0" max="100" value="50" step="1" aria-label="Camera view width">
+            </div>
+            <div class="warning" id="vision-warning" hidden>
+              <svg class="icon"><use href="#flash"/></svg>
+              <span data-zh="这段视频有强烈闪光。">This clip contains intense flashing light.</span>
+              <button class="button primary" id="vision-confirm"><svg class="icon"><use href="#play"/></svg><span data-zh="我知道了，播放">Play anyway</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DEMOS: all 9 real clips visible -->
+    <section id="demos" class="zone" aria-labelledby="demo-heading">
+      <div class="wrap">
+        <p class="kicker" data-zh="真机视频">Robot videos</p>
+        <h2 id="demo-heading" data-zh="9 段真机视频：3 个任务 × 3 种光照">9 real robot videos: 3 tasks × 3 lighting conditions</h2>
+        <p class="section-lead" data-zh="全部为机器人自主执行、原速播放，没有剪辑加速。点任意一格播放。">All autonomous, played at real speed with no speed-up. Click any tile to play.</p>
+
+        <div class="demo-layout">
+          <div class="player-frame">
+            <div class="player" id="trial">
+              <video muted playsinline loop preload="none" poster="./media/fruit_switching.webp" aria-label="Robot demo"></video>
+              <div class="on-film">
+                <span class="caption"></span>
+                <button id="enhance" hidden aria-pressed="false"><svg class="icon"><use href="#watch"/></svg><span data-zh="提亮给人看">Brighten for viewing</span></button>
+              </div>
+              <div class="warning" id="trial-warning" hidden>
+                <svg class="icon"><use href="#flash"/></svg>
+                <span data-zh="这段视频有强烈闪光。">This clip contains intense flashing light.</span>
+                <button class="button primary" id="confirm"><svg class="icon"><use href="#play"/></svg><span data-zh="我知道了，播放">Play anyway</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="demo-grid" id="demo-grid" role="group" aria-label="Robot videos"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. NEXT: unified encoder roadmap, concrete -->
+    <section id="next" class="zone band" aria-labelledby="next-heading">
+      <div class="wrap">
+        <p class="kicker" data-zh="下一步">What's next</p>
+        <h2 id="next-heading" data-zh="同一个编码器，接入更多种传感器的原始数据">One encoder for raw data from many kinds of sensors</h2>
+        <p class="section-lead" data-zh="我们的目标不只是相机：触觉、深度、高速相机等传感器同样会产生连续不断的原始数据流。OWAC 要做的是一个统一入口，把这些原始物理信号一起读懂，用在机器人身上。">Cameras are only the start. Touch, depth and high-speed sensors also stream raw data continuously. OWAC aims to be one entry point that understands all these raw physical signals together for robots.</p>
+
+        <div class="roadmap">
+          <article class="road-card done">
+            <span class="road-tag" data-zh="已完成">Done</span>
+            <img src="./media/bowl_normal.webp" width="960" height="540" loading="lazy" alt="Robot stacking bowls">
+            <h3 data-zh="原始相机 + 机械臂">Raw cameras + robot arm</h3>
+            <p data-zh="两颗自研相机的原始数据 + 机械臂关节状态，已在 3 项真机任务中闭环运行（见上方视频）。">Raw data from two custom cameras plus arm joint states, running closed-loop on 3 real tasks (videos above).</p>
+          </article>
+          <article class="road-card doing">
+            <span class="road-tag" data-zh="进行中">In progress</span>
+            <img src="./images/handheld.webp" width="1068" height="664" loading="lazy" alt="Design render of handheld data-collection gripper with the raw camera">
+            <h3 data-zh="手持数据采集器">Handheld data collector</h3>
+            <p data-zh="把同一款相机装到手持夹爪上（设计图，蓝色为相机），人拿着就能在真实场景里采原始数据，再直接用到机器人上。">The same camera on a handheld gripper (design render, camera in blue): people collect raw data in real places, then use it directly on robots.</p>
+          </article>
+          <article class="road-card plan">
+            <span class="road-tag" data-zh="规划中">Planned</span>
+            <div class="sensor-chips">
+              <span data-zh="深度">Depth</span><span data-zh="高速 / 事件相机">High-speed / event</span><span data-zh="多光谱">Multispectral</span><span data-zh="触觉 / 力觉">Touch / force</span>
+            </div>
+            <h3 data-zh="更多传感器">More sensors</h3>
+            <p data-zh="沿用同一套“原始数据 + 时间戳”的接入方式，逐步接入深度、高速、光谱、触觉等传感器的原始信号。">Using the same raw-data-plus-timestamp interface, gradually add raw signals from depth, high-speed, spectral and touch sensors.</p>
+          </article>
+        </div>
+
+        <details class="about-note" id="about">
+          <summary data-zh="关于本页内容">About this page</summary>
+          <p data-zh="视频均来自实验室真机录像，已剪辑并静音。暗光片段的“提亮”只影响显示。相机、实验台和手持采集器的硬件配图均为团队制作的设计渲染图。本页不含未公开论文、指标表或模型权重。">The videos are trimmed, muted recordings of real robot experiments. “Brighten” only changes how low-light clips appear on screen. Our team created the design renders of the cameras, workstation and handheld device. This page omits unpublished papers, metric tables and model weights.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bar">
+      <a class="brand" href="#overview"><img src="./images/aperture.svg" width="26" height="26" alt=""><span>OWAC</span></a>
+      <p class="footer-tagline" data-zh="自研原始信号相机 · 多传感器统一编码器">Custom raw-signal camera · unified multi-sensor encoder</p>
+      <div class="footer-links">
+        <button data-reel><svg class="icon"><use href="#play"/></svg><span data-zh="看短片">Watch film</span></button>
+        <a href="#overview" data-zh="回到顶部">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="film" aria-labelledby="film-title">
+    <div class="theater">
+      <div class="film-head">
+        <h2 id="film-title">OWAC <span data-zh="真机短片">Robot film</span></h2>
+        <button id="dismiss" aria-label="Close film" autofocus><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+      <div id="reel" class="player">
+        <video muted playsinline preload="none" poster="./media/reel.webp" aria-label="OWAC film"></video>
+        <div class="on-film"><span class="caption"></span></div>
+      </div>
+      <div class="chapters"></div>
+    </div>
+  </dialog>
+
+  <template id="controls">
+    <div class="controls">
+      <button class="transport" aria-label="Play"><svg class="icon"><use href="#play"/></svg></button>
+      <span class="time">00:00</span>
+      <input type="range" class="progress" min="0" max="1" step="0.01" value="0" aria-label="Playback position">
+      <span class="duration">00:00</span>
+      <button class="speed" aria-label="Playback speed">1×</button>
+      <button class="fullscreen" aria-label="Full screen"><svg class="icon"><use href="#expand"/></svg></button>
+    </div>
+    <button class="center-play" aria-label="Play"><svg class="icon"><use href="#play"/></svg></button>
+    <p class="error" hidden data-zh="视频加载失败，请刷新页面重试。">Couldn’t load this clip. Refresh the page to try again.</p>
+  </template>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="ring" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <clipPath id="lens">
+      <circle cx="24" cy="24" r="19"/>
+    </clipPath>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#ring)"/>
+  <circle cx="24" cy="24" r="14.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+  <g clip-path="url(#lens)" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="1.45" stroke-linecap="round">
+    <line x1="16.5" y1="16.5" x2="35" y2="16.5"/>
+    <line x1="31.5" y1="16.5" x2="31.5" y2="35"/>
+    <line x1="31.5" y1="31.5" x2="13" y2="31.5"/>
+    <line x1="16.5" y1="31.5" x2="16.5" y2="13"/>
+  </g>
+  <rect x="19.5" y="19.5" width="4" height="4" rx="1" fill="#3B82F6"/>
+  <rect x="24.5" y="19.5" width="4" height="4" rx="1" fill="#10B981"/>
+  <rect x="19.5" y="24.5" width="4" height="4" rx="1" fill="#10B981"/>
+  <rect x="24.5" y="24.5" width="4" height="4" rx="1" fill="#F97316"/>
+</svg>
