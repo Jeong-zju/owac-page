@@ -28,6 +28,8 @@
     <symbol id="watch" viewBox="0 0 24 24"><path d="M2 12c5-8.5 15-8.5 20 0-5 8.5-15 8.5-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="grip" viewBox="0 0 24 24"><path d="M9.5 6.2v.1m5-.1v.1m-5 5.7v.1m5-.1v.1m-5 5.7v.1m5-.1v.1" stroke-width="2.6"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8Z"/><path d="M14 3.5V8h4.5M9 12.5h6M9 16h4"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m8.5 7.5-4.5 4.5 4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.5 5.5l-3 13"/></symbol>
   </svg>
 
   <a href="#demos" class="skip" data-zh="跳到真机演示">Skip to robot demos</a>
@@ -88,12 +90,19 @@
       <div class="wrap hero">
         <div class="hero-header">
           <h1 id="title" data-zh="OWAC：面向多变光照机械臂操作的原始信号表征优化">OWAC: Optimizing RAW Representations for Robot Manipulation Across Lighting Conditions</h1>
-          <div class="hero-subrow">
-            <p class="hero-lead" data-zh="我们自己设计了一款不做“美颜修图”的原始信号相机，再用一个统一编码器，把传感器读出的原始数据直接变成机器人的动作。">We built our own camera that skips the photo-editing step, and a single encoder that turns its raw sensor readings straight into robot actions.</p>
+          <p class="hero-lead" data-zh="我们自己设计了一款不做“美颜修图”的原始信号相机，再用一个统一编码器，把传感器读出的原始数据直接变成机器人的动作。">We built our own camera that skips the photo-editing step, and a single encoder that turns its raw sensor readings straight into robot actions.</p>
+          <div class="hero-controls">
             <div class="actions">
               <button class="button primary" data-reel><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-zh="看 30 秒短片">Watch 30-second film</span></button>
               <a class="button secondary" href="#camera"><span data-zh="看看我们的相机">See our camera</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <button type="button" class="button pending" aria-disabled="true" aria-label="Paper (Coming soon)" data-aria-zh="论文（即将公开）"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg><span data-zh="论文">Paper</span><span class="button-note" data-zh="即将公开">Coming soon</span></button>
+              <button type="button" class="button pending" aria-disabled="true" aria-label="Code (Coming soon)" data-aria-zh="代码（即将开源）"><svg class="icon" aria-hidden="true"><use href="#code"/></svg><span data-zh="代码">Code</span><span class="button-note" data-zh="即将开源">Coming soon</span></button>
             </div>
+            <p class="release-status">
+              <span class="release-head" data-zh="全栈开源即将发布">Full open source coming soon</span>
+              <span class="release-sep" aria-hidden="true">·</span>
+              <span class="release-scope" data-zh="硬件 CAD、固件、训练代码与权重">Hardware CAD, firmware, training code &amp; weights</span>
+            </p>
           </div>
         </div>
 
@@ -298,6 +307,42 @@
           </figure>
         </div>
 
+        <figure class="workcell-panorama">
+          <div class="workcell-head">
+            <h3 data-zh="面向 RUA（System 2）的全局第三视角工作场景">Full-room third-person sensing for RUA (System 2)</h3>
+            <p data-zh="面向移动双臂机器人与真实半结构化通道而设计：同一套时钟同步的 OWAC 原始信号相机，从双腕毫米级接触与头部视角一路延展至墙面高位全局流，完整覆盖机柜作业、移动通道与补给料车。">Built for mobile bimanual robots in real semi-structured aisles: one clock-synced OWAC camera standard scales from dual-wrist contact and head-mast ego views up to a wall-mounted global stream covering the racks, mobile base, travel lane and transfer cart.</p>
+          </div>
+          <div class="plate-studio plate-workcell">
+            <img src="./images/workcell-global.webp" width="2200" height="1238" loading="lazy" alt="Wide architectural render of a data-center cold aisle with a mobile bimanual robot installing a server node into rack R04, showing three nested OWAC camera tiers: an amber wall-mounted third-person global view for System 2 RUA spanning the server racks, mobile robot, aisle lane and inbound transfer cart, a blue head-mast view covering the open rack bay, and twin teal wrist views for System 1 bimanual contact" data-alt-zh="配备移动双臂机器人在机房冷通道执行机柜上架作业的全局第三视角渲染图：墙面高位琥珀色视场服务 RUA System 2 全局监控（覆盖机柜列、移动机器人、导航通道与补给料车），机身头部蓝色视场覆盖目标机柜操作区，双腕青色视场服务 System 1 精细双臂插拔">
+          </div>
+          <figcaption class="workcell-tiers">
+            <div class="tier-item tier-global">
+              <div class="tier-head">
+                <span class="tier-dot" aria-hidden="true"></span>
+                <strong data-zh="第三视角全局流">Third-person global view</strong>
+                <span class="tier-role">System 2 · RUA</span>
+              </div>
+              <p data-zh="墙面高位固定相机同步观测整排机柜、移动机器人、通道路径与后方料车，支撑长程进度跟踪、独立验收与技能调度。">Wall-mounted overhead camera watches the rack row, mobile robot, aisle clearance and inbound transfer cart simultaneously for long-horizon tracking, verification and skill dispatch.</p>
+            </div>
+            <div class="tier-item tier-overhead">
+              <div class="tier-head">
+                <span class="tier-dot" aria-hidden="true"></span>
+                <strong data-zh="机身头部视角">Head-mast ego view</strong>
+                <span class="tier-role" data-zh="目标机柜区">Rack workspace</span>
+              </div>
+              <p data-zh="机身头部相机正对开放机位与双臂操作区，以定曝光、无滞后的 10 位原始帧稳定感知机箱姿态与机柜槽位。">Mast-mounted camera frames both arms and the active rack bay with fixed-exposure, lag-free 10-bit RAW streams.</p>
+            </div>
+            <div class="tier-item tier-wrist">
+              <div class="tier-head">
+                <span class="tier-dot" aria-hidden="true"></span>
+                <strong data-zh="双腕手眼近景">Dual wrist eye-in-hand</strong>
+                <span class="tier-role">System 1</span>
+              </div>
+              <p data-zh="时钟同步的左右腕部相机随双臂移动，为导轨对准、卡扣锁紧等高频双臂原子技能提供毫米级接触线索。">Synchronised left and right wrist cameras move with the grippers, delivering millimeter contact cues for rail alignment, latching and low-level bimanual control.</p>
+            </div>
+          </figcaption>
+        </figure>
+
         <div class="camera-specs">
           <h3 data-zh="和普通相机有什么不同？">How is it different from a normal camera?</h3>
           <dl class="spec-ledger">
@@ -426,7 +471,7 @@
 
         <details class="about-note" id="about">
           <summary data-zh="关于本页内容">About this page</summary>
-          <p data-zh="视频均来自实验室真机录像，已剪辑并静音。暗光片段的“提亮”只影响显示。相机、实验台和手持采集器的硬件配图均为团队制作的设计渲染图。本页不含未公开论文、指标表或模型权重。">The videos are trimmed, muted recordings of real robot experiments. “Brighten” only changes how low-light clips appear on screen. Our team created the design renders of the cameras, workstation and handheld device. This page omits unpublished papers, metric tables and model weights.</p>
+          <p data-zh="视频均来自实验室真机录像，已剪辑并静音。暗光片段的“提亮”只影响显示。相机、实验台、全局工作场景和手持采集器的硬件配图均为团队制作的设计渲染图。论文与全栈开源资料（硬件 CAD、固件、训练代码与权重）即将发布；本页暂不包含待发表的定量指标表。">The videos are trimmed, muted recordings of real robot experiments. “Brighten” only changes how low-light clips appear on screen. Our team created the design renders of the cameras, workstation, global workcell and handheld device. The paper and full open-source release (hardware CAD, firmware, training code and weights) are coming soon; metric tables are omitted here pending publication.</p>
         </details>
       </div>
     </section>
@@ -437,6 +482,7 @@
       <a class="brand" href="#cover" aria-label="OWAC"><span>OWAC</span></a>
       <p class="footer-tagline" data-zh="自研原始信号相机 · 多传感器统一编码器">Custom raw-signal camera · unified multi-sensor encoder</p>
       <div class="footer-links">
+        <span class="footer-status" data-zh="论文与全栈开源即将发布">Paper &amp; full open source coming soon</span>
         <button data-reel><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-zh="看短片">Watch film</span></button>
         <a href="#cover" data-zh="回到顶部">Back to top</a>
       </div>
